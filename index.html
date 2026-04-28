@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Math MCQ Mock Test</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+    padding:20px;
+}
+
+.container{
+    background:white;
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+    border-radius:10px;
+}
+
+.question{
+    margin-bottom:20px;
+    padding:15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+.option{
+    display:block;
+    margin:8px 0;
+    padding:8px;
+    border:1px solid #999;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.option:hover{
+    background:#e6e6e6;
+}
+
+button{
+    padding:12px 20px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+#result{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Class 8 Maths Mock Test</h1>
+<p>Chapters: Exponents, Rational Numbers & Sets</p>
+
+<form id="quizForm"></form>
+
+<button onclick="submitQuiz()">Submit Test</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+q:"1. What is 2³ × 2² ?",
+options:["8","16","32","64"],
+answer:"32"
+},
+
+{
+q:"2. What is the reciprocal of 5/7 ?",
+options:["7/5","5/7","-7/5","1"],
+answer:"7/5"
+},
+
+{
+q:"3. Simplify 3⁴ ÷ 3²",
+options:["3","9","27","81"],
+answer:"9"
+},
+
+{
+q:"4. Which symbol means belongs to?",
+options:["∩","∪","∈","⊂"],
+answer:"∈"
+},
+
+{
+q:"5. What is (-5)² ?",
+options:["-25","25","10","5"],
+answer:"25"
+}
+
+];
+
+// ADD MORE QUESTIONS HERE UNTIL 40
+
+const form = document.getElementById("quizForm");
+
+questions.forEach((question,index)=>{
+
+const div = document.createElement("div");
+
+div.className = "question";
+
+let html = `<p><b>${question.q}</b></p>`;
+
+question.options.forEach(option=>{
+
+html += `
+<label class="option">
+<input type="radio" name="q${index}" value="${option}">
+${option}
+</label>
+`;
+
+});
+
+div.innerHTML = html;
+
+form.appendChild(div);
+
+});
+
+function submitQuiz(){
+
+let score = 0;
+
+questions.forEach((question,index)=>{
+
+const selected =
+document.querySelector(`input[name="q${index}"]:checked`);
+
+if(selected && selected.value === question.answer){
+score++;
+}
+
+});
+
+let percentage =
+((score/questions.length)*100).toFixed(2);
+
+document.getElementById("result").innerHTML =
+`
+You scored ${score} out of ${questions.length}
+<br>
+Percentage = ${percentage}%
+`;
+
+}
+
+</script>
+
+</body>
+</html>
